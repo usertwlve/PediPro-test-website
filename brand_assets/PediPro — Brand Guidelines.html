@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///Users/bailee/Desktop/pedipro-brand-guidelines.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PediPro — Brand Guidelines</title>
+<link href="./PediPro — Brand Guidelines_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --nude: #C9A98A;
+    --taupe: #E8DDD4;
+    --gold: #B89A6A;
+    --ivory: #F7F3EF;
+    --linen: #EDE5DC;
+    --bark: #7A6152;
+    --ink: #2C2319;
+    --white: #FDFAF7;
+  }
+
+  body {
+    background: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,169,138,0.18) 0%, transparent 70%);
+  }
+  .cover-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0.9;
+  }
+  .cover-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 12vw, 120px);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 14px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .cover-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--nude);
+    margin-top: 20px;
+    letter-spacing: 2px;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 36px auto;
+    opacity: 0.6;
+  }
+  .cover-meta {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(247,243,239,0.4);
+  }
+
+  /* ── SECTIONS ── */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section {
+    margin-bottom: 80px;
+    padding-bottom: 80px;
+    border-bottom: 1px solid rgba(122,97,82,0.15);
+  }
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+  .section-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--bark);
+    max-width: 600px;
+  }
+
+  /* ── IDENTITY OVERVIEW ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .overview-card {
+    background: var(--linen);
+    padding: 32px 28px;
+  }
+  .overview-card-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .overview-card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .keyword {
+    border: 1px solid rgba(184,154,106,0.4);
+    padding: 6px 16px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bark);
+  }
+
+  /* ── COLOUR PALETTE ── */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 32px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .swatch {
+    aspect-ratio: 1 / 1.4;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px 14px;
+    position: relative;
+  }
+  .swatch-name {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .swatch-hex {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+  }
+  .swatch-role {
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+  .dark-text { color: var(--ink); }
+  .light-text { color: var(--ivory); }
+
+  .palette-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .palette-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .palette-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .palette-info-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .palette-info-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .palette-info-desc {
+    font-size: 12px;
+    color: var(--bark);
+    line-height: 1.6;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .type-showcase {
+    margin-top: 32px;
+  }
+  .type-row {
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(122,97,82,0.12);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .type-meta {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 2;
+  }
+  .type-sample-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+  .type-sample-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--bark);
+    letter-spacing: 1px;
+  }
+  .type-sample-body {
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--bark);
+    line-height: 1.9;
+    max-width: 480px;
+  }
+  .type-sample-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── LOGO ── */
+  .logo-demo {
+    background: var(--white);
+    padding: 60px;
+    margin-top: 32px;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .logo-light {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: 14px;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .logo-tagline-small {
+    font-size: 8px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .logo-dark-bg {
+    background: var(--ink);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo-wordmark-light {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: 14px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1;
+  }
+  .logo-direction {
+    margin-top: 32px;
+    background: var(--linen);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .logo-dir-item {
+    font-size: 13px;
+    color: var(--bark);
+    line-height: 1.8;
+  }
+  .logo-dir-item strong {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  /* ── PHOTOGRAPHY ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-top: 32px;
+  }
+  .photo-card {
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-card-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(247,243,239,0.85);
+    position: relative;
+    z-index: 1;
+  }
+  .photo-card-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+  .photo-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44,35,25,0.65) 0%, transparent 60%);
+  }
+  .pc1 { background: linear-gradient(135deg, #C9A98A 0%, #B89A6A 50%, #7A6152 100%); }
+  .pc2 { background: linear-gradient(135deg, #E8DDD4 0%, #C9A98A 100%); }
+  .pc3 { background: linear-gradient(135deg, #7A6152 0%, #2C2319 100%); }
+
+  .photo-spec {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .spec-item {
+    padding: 24px;
+    background: var(--linen);
+  }
+  .spec-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .spec-desc {
+    font-size: 13px;
+    color: var(--bark);
+    line-height: 1.8;
+  }
+
+  /* ── UI DESIGN ── */
+  .ui-preview {
+    margin-top: 32px;
+    background: var(--white);
+    border: 1px solid var(--linen);
+    padding: 48px;
+  }
+  .ui-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--linen);
+  }
+  .ui-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .ui-nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bark);
+    list-style: none;
+  }
+  .ui-hero {
+    text-align: center;
+    padding: 40px 0;
+  }
+  .ui-eyebrow {
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .ui-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: 2px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .ui-sub {
+    font-size: 13px;
+    color: var(--bark);
+    max-width: 400px;
+    margin: 0 auto 36px;
+    line-height: 1.9;
+  }
+  .ui-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--white);
+    padding: 14px 36px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 36px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid rgba(44,35,25,0.25);
+    cursor: pointer;
+  }
+  .ui-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .ui-card {
+    background: var(--ivory);
+    padding: 28px 24px;
+    border-radius: 2px;
+  }
+  .ui-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .ui-card-text {
+    font-size: 12px;
+    color: var(--bark);
+    line-height: 1.8;
+  }
+  .ui-card-price {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
+  /* ── BRAND VOICE ── */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 32px;
+  }
+  .voice-card {
+    background: var(--linen);
+    padding: 36px 32px;
+  }
+  .voice-card.dark {
+    background: var(--ink);
+  }
+  .voice-card-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .voice-phrase {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .voice-phrase.light {
+    color: var(--white);
+  }
+  .voice-note {
+    font-size: 11px;
+    color: var(--bark);
+    line-height: 1.7;
+  }
+  .voice-note.light {
+    color: rgba(247,243,239,0.5);
+  }
+
+  /* ── INSTAGRAM ── */
+  .ig-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    margin-top: 32px;
+  }
+  .ig-pillar {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 16px;
+  }
+  .ig-pillar:nth-child(1) { background: var(--ink); }
+  .ig-pillar:nth-child(2) { background: var(--nude); }
+  .ig-pillar:nth-child(3) { background: var(--taupe); }
+  .ig-pillar:nth-child(4) { background: var(--linen); }
+  .ig-icon { font-size: 24px; margin-bottom: 12px; }
+  .ig-pillar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .ig-pillar-desc { font-size: 10px; letter-spacing: 1px; line-height: 1.6; }
+  .p1-text { color: var(--white); }
+  .p2-text { color: var(--ink); }
+  .p3-text { color: var(--ink); }
+  .p4-text { color: var(--bark); }
+
+  .ig-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .ig-rule {
+    background: var(--white);
+    padding: 24px;
+    border-left: 2px solid var(--gold);
+  }
+  .ig-rule-title {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .ig-rule-text {
+    font-size: 12px;
+    color: var(--bark);
+    line-height: 1.8;
+  }
+
+  /* ── TAGLINES ── */
+  .taglines {
+    display: grid;
+    gap: 3px;
+    margin-top: 32px;
+  }
+  .tagline-card {
+    background: var(--linen);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tagline-card:nth-child(2) { background: var(--ink); }
+  .tagline-card:nth-child(3) { background: var(--nude); }
+  .tagline-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    opacity: 0.2;
+    color: var(--ink);
+  }
+  .tagline-num.light { color: var(--white); opacity: 0.25; }
+  .tagline-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    text-align: center;
+    flex: 1;
+    padding: 0 32px;
+  }
+  .tagline-text.light { color: var(--white); }
+  .tagline-type {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: right;
+    min-width: 80px;
+  }
+
+  /* ── HERO ── */
+  .hero-preview {
+    background: var(--ink);
+    padding: 80px 60px;
+    margin-top: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,169,138,0.15), transparent 70%);
+  }
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 3px;
+    line-height: 1.15;
+    max-width: 700px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(247,243,239,0.55);
+    max-width: 420px;
+    margin: 0 auto 40px;
+    line-height: 1.9;
+    position: relative;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--nude);
+    color: var(--ink);
+    padding: 16px 48px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  .brand-footer {
+    background: var(--ink);
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .brand-footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .brand-footer-note {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(184,154,106,0.6);
+  }
+
+  @media (max-width: 680px) {
+    .overview-grid, .palette, .palette-detail, .photo-spec,
+    .voice-grid, .ig-pillars, .ig-rules, .tagline-card,
+    .logo-direction, .type-row, .ui-cards, .photo-grid { grid-template-columns: 1fr; }
+    .page { padding: 60px 24px; }
+    .cover { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Brand Identity Guidelines · 2025</div>
+  <div class="cover-name">PediPro</div>
+  <div class="cover-sub">London's Mobile Nail Atelier</div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">Confidential · For Internal &amp; Design Use</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page">
+
+  <!-- 01 BRAND IDENTITY OVERVIEW -->
+  <div class="section">
+    <span class="section-label">01 — Identity</span>
+    <h2 class="section-title">Brand Identity Overview</h2>
+    <p class="section-body">PediPro is a luxury mobile nail service redefining the at-home beauty experience for discerning women across London. Every touchpoint — from the first booking to the final coat — should feel considered, calm, and elevated.</p>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="overview-card-label">Brand Name</div>
+        <div class="overview-card-value">PediPro</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">Brand Mission</div>
+        <div class="overview-card-value">To bring a five-star nail experience directly to the homes of London's most style-conscious women.</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-label">Brand Type</div>
+        <div class="overview-card-value">Mobile Nail Technician · London, UK</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px;">
+      <div class="overview-card-label" style="margin-bottom: 12px;">Brand Personality — 5 Keywords</div>
+      <div class="keywords">
+        <span class="keyword">Elegant</span>
+        <span class="keyword">Minimal</span>
+        <span class="keyword">Relaxing</span>
+        <span class="keyword">Premium</span>
+        <span class="keyword">Modern Feminine</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 COLOUR PALETTE -->
+  <div class="section">
+    <span class="section-label">02 — Colour</span>
+    <h2 class="section-title">Colour Palette</h2>
+    <p class="section-body">Drawn from warm London interiors — aged linen, polished travertine, afternoon light through sheer curtains. Restrained, cohesive, and unmistakably feminine without being saccharine.</p>
+
+    <div class="palette">
+      <div class="swatch dark-text" style="background:#C9A98A;">
+        <span class="swatch-name">Warm Nude</span>
+        <span class="swatch-hex">#C9A98A</span>
+        <span class="swatch-role">Primary</span>
+      </div>
+      <div class="swatch dark-text" style="background:#E8DDD4;">
+        <span class="swatch-name">Soft Taupe</span>
+        <span class="swatch-hex">#E8DDD4</span>
+        <span class="swatch-role">Secondary</span>
+      </div>
+      <div class="swatch dark-text" style="background:#B89A6A;">
+        <span class="swatch-name">Champagne Gold</span>
+        <span class="swatch-hex">#B89A6A</span>
+        <span class="swatch-role">Accent</span>
+      </div>
+      <div class="swatch dark-text" style="background:#F7F3EF;">
+        <span class="swatch-name">Ivory</span>
+        <span class="swatch-hex">#F7F3EF</span>
+        <span class="swatch-role">Neutral</span>
+      </div>
+      <div class="swatch light-text" style="background:#2C2319;">
+        <span class="swatch-name">Deep Bark</span>
+        <span class="swatch-hex">#2C2319</span>
+        <span class="swatch-role">Text / Dark</span>
+      </div>
+    </div>
+
+    <div class="palette-detail">
+      <div class="palette-item">
+        <div class="palette-dot" style="background:#C9A98A;"></div>
+        <div>
+          <div class="palette-info-label">Primary — Warm Nude</div>
+          <div class="palette-info-name">#C9A98A</div>
+          <div class="palette-info-desc">Used for hero backgrounds, button fills, and brand emphasis. The dominant colour across all surfaces.</div>
+        </div>
+      </div>
+      <div class="palette-item">
+        <div class="palette-dot" style="background:#E8DDD4;"></div>
+        <div>
+          <div class="palette-info-label">Secondary — Soft Taupe</div>
+          <div class="palette-info-name">#E8DDD4</div>
+          <div class="palette-info-desc">Card backgrounds, section dividers, and light UI surfaces. Creates softness without washing out.</div>
+        </div>
+      </div>
+      <div class="palette-item">
+        <div class="palette-dot" style="background:#B89A6A;"></div>
+        <div>
+          <div class="palette-info-label">Accent — Champagne Gold</div>
+          <div class="palette-info-name">#B89A6A</div>
+          <div class="palette-info-desc">Section labels, eyebrows, icon lines, and hover states. Used sparingly to signal luxury.</div>
+        </div>
+      </div>
+      <div class="palette-item">
+        <div class="palette-dot" style="background:#F7F3EF; border: 1px solid #E8DDD4;"></div>
+        <div>
+          <div class="palette-info-label">Neutral — Ivory / Linen</div>
+          <div class="palette-info-name">#F7F3EF · #EDE5DC</div>
+          <div class="palette-info-desc">Page backgrounds, white space, and content containers. The canvas everything breathes on.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 TYPOGRAPHY -->
+  <div class="section">
+    <span class="section-label">03 — Typography</span>
+    <h2 class="section-title">Typography System</h2>
+    <p class="section-body">Two voices. One for grandeur — the other for clarity. Cormorant Garamond carries the brand's emotional weight with grace; Jost provides modern legibility at every scale.</p>
+
+    <div class="type-showcase">
+      <div class="type-row">
+        <div class="type-meta">
+          Headline<br>Cormorant Garamond<br>Weight 300<br>Tracking +2px
+        </div>
+        <div class="type-sample-h1">Your hands deserve this.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          Subheading<br>Cormorant Garamond<br>Italic 300<br>Tracking +1px
+        </div>
+        <div class="type-sample-h2">Nail art for the modern Londoner.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          Body<br>Jost<br>Weight 300<br>Size 14px / 1.9lh
+        </div>
+        <div class="type-sample-body">We bring the full spa experience to your home — using only premium, long-lasting polishes and treatments. Booking takes under two minutes.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          Label / CTA<br>Jost<br>Weight 500<br>All caps, +5px track
+        </div>
+        <div class="type-sample-label">Book Your Appointment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 LOGO -->
+  <div class="section">
+    <span class="section-label">04 — Logo</span>
+    <h2 class="section-title">Logo Direction</h2>
+    <p class="section-body">A refined wordmark — nothing more. The name carries its own presence when set in Cormorant Garamond at generous tracking. No icon is needed at launch; the letterforms are the luxury signal.</p>
+
+    <div class="logo-demo">
+      <div class="logo-light">
+        <div class="logo-wordmark">PediPro</div>
+        <div class="logo-tagline-small">London · Mobile Nail Atelier</div>
+      </div>
+      <div class="logo-dark-bg">
+        <div class="logo-wordmark-light">PediPro</div>
+        <div class="logo-tagline-small">London · Mobile Nail Atelier</div>
+      </div>
+    </div>
+
+    <div class="logo-direction">
+      <div class="logo-dir-item">
+        <strong>Wordmark Style</strong>
+        Cormorant Garamond Light, uppercase or title-case. Letter-spacing 12–16px. Never bold, never condensed.
+      </div>
+      <div class="logo-dir-item">
+        <strong>Sizing Rule</strong>
+        Minimum 120px width for digital. Always surrounded by clear space equal to the cap-height of a letter.
+      </div>
+      <div class="logo-dir-item">
+        <strong>Colour Usage</strong>
+        Deep Bark on light backgrounds. Ivory on dark backgrounds. Never reversed onto a nude or gold field.
+      </div>
+      <div class="logo-dir-item">
+        <strong>Future Icon (Phase 2)</strong>
+        If an icon is introduced: an abstract single curved line suggesting a nail arc — never a clipart brush or literal nail polish bottle.
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 PHOTOGRAPHY -->
+  <div class="section">
+    <span class="section-label">05 — Photography</span>
+    <h2 class="section-title">Photography Style</h2>
+    <p class="section-body">Every image should feel like a slow Sunday morning in a Chelsea flat. Warm. Still. Unhurried. Shoot for feeling, not just product.</p>
+
+    <div class="photo-grid">
+      <div class="photo-card pc1">
+        <div class="photo-card-label">Shot Type 01</div>
+        <div class="photo-card-desc">Close-up nail detail on neutral linen</div>
+      </div>
+      <div class="photo-card pc2">
+        <div class="photo-card-label">Shot Type 02</div>
+        <div class="photo-card-desc">Hands cupped around a ceramic mug</div>
+      </div>
+      <div class="photo-card pc3">
+        <div class="photo-card-label">Shot Type 03</div>
+        <div class="photo-card-desc">Technician at work in a bright London home</div>
+      </div>
+    </div>
+
+    <div class="photo-spec">
+      <div class="spec-item">
+        <div class="spec-label">Lighting</div>
+        <div class="spec-desc">Soft, diffused natural light. North-facing window quality. No harsh flash. Golden hour warmth where possible.</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Backgrounds</div>
+        <div class="spec-desc">Ivory linen, aged stone, white marble, warm oak. Real environments — never studio white unless intentional.</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Mood</div>
+        <div class="spec-desc">Calm. Intimate. Like being let into someone's beautiful home. The feeling of a treat you deserve.</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Never Use</div>
+        <div class="spec-desc">Harsh shadows, cluttered backgrounds, stock-photo smiles, neon colours, or anything that reads as clinical or cheap.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 UI / WEBSITE -->
+  <div class="section">
+    <span class="section-label">06 — UI &amp; Website</span>
+    <h2 class="section-title">UI / Website Design Style</h2>
+    <p class="section-body">The website is a digital equivalent of a beautifully laid out appointment card. Minimal navigation. Generous white space. Every element earns its place.</p>
+
+    <div class="ui-preview">
+      <div class="ui-nav">
+        <div class="ui-logo">PediPro</div>
+        <ul class="ui-nav-links">
+          <li>Services</li>
+          <li>About</li>
+          <li>Gallery</li>
+          <li>Book</li>
+        </ul>
+      </div>
+      <div class="ui-hero">
+        <div class="ui-eyebrow">London's Mobile Nail Atelier</div>
+        <div class="ui-headline">Luxury nail care,<br>at your door.</div>
+        <div class="ui-sub">Professional treatments brought directly to homes across Chelsea, Kensington, Notting Hill and beyond.</div>
+        <div class="ui-btns">
+          <button class="btn-primary">Book Appointment</button>
+          <button class="btn-secondary">View Services</button>
+        </div>
+      </div>
+      <div class="ui-cards">
+        <div class="ui-card">
+          <div class="ui-card-title">Classic Manicure</div>
+          <div class="ui-card-text">Shape, buff, cuticle care, and your choice of polish from our curated collection.</div>
+          <div class="ui-card-price">From £45 · 60 min</div>
+        </div>
+        <div class="ui-card">
+          <div class="ui-card-title">Gel Overlay</div>
+          <div class="ui-card-text">Long-lasting gel finish with up to three weeks of chip-free wear.</div>
+          <div class="ui-card-price">From £60 · 75 min</div>
+        </div>
+        <div class="ui-card">
+          <div class="ui-card-title">Luxury Pedicure</div>
+          <div class="ui-card-text">Full foot treatment with exfoliation, massage, and polish in your own space.</div>
+          <div class="ui-card-price">From £65 · 90 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 BRAND VOICE -->
+  <div class="section">
+    <span class="section-label">07 — Voice</span>
+    <h2 class="section-title">Brand Voice</h2>
+    <p class="section-body">Speak like a trusted friend who happens to be impeccably well-dressed. Warm but not overly familiar. Confident but never boastful. Always calm. Never pushy.</p>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-card-label">Booking Prompt</div>
+        <div class="voice-phrase">"Your next appointment is one tap away."</div>
+        <div class="voice-note">Direct, effortless, no friction. Speaks to convenience without sounding transactional.</div>
+      </div>
+      <div class="voice-card dark">
+        <div class="voice-card-label">Hero Line</div>
+        <div class="voice-phrase light">"The spa comes to you."</div>
+        <div class="voice-note light">Three words. Maximum clarity. The entire brand promise, compressed.</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-card-label">Service Description</div>
+        <div class="voice-phrase">"Unhurried. Meticulous. Yours."</div>
+        <div class="voice-note">Fragment-based copy feels editorial and premium. Avoid long sentences for key claims.</div>
+      </div>
+      <div class="voice-card dark">
+        <div class="voice-card-label">Confirmation Message</div>
+        <div class="voice-phrase light">"We'll be there. Just relax."</div>
+        <div class="voice-note light">Reassuring, personal, and warm without being informal.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 INSTAGRAM -->
+  <div class="section">
+    <span class="section-label">08 — Social</span>
+    <h2 class="section-title">Instagram Style Guide</h2>
+    <p class="section-body">The grid is a curated mood board — not a product catalogue. Every post should feel like something a follower would save, not just like.</p>
+
+    <div class="ig-pillars">
+      <div class="ig-pillar">
+        <div class="ig-icon p1-text">✦</div>
+        <div class="ig-pillar-name p1-text" style="font-family:&#39;Cormorant Garamond&#39;,serif;">Client Results</div>
+        <div class="ig-pillar-desc p1-text">Before &amp; after nail shots. Always on a neutral or linen background.</div>
+      </div>
+      <div class="ig-pillar">
+        <div class="ig-icon p2-text">◇</div>
+        <div class="ig-pillar-name p2-text" style="font-family:&#39;Cormorant Garamond&#39;,serif;">Nail Art Detail</div>
+        <div class="ig-pillar-desc p2-text">Extreme close-up, natural light, no text overlays.</div>
+      </div>
+      <div class="ig-pillar">
+        <div class="ig-icon p3-text">○</div>
+        <div class="ig-pillar-name p3-text" style="font-family:&#39;Cormorant Garamond&#39;,serif;">Self-Care Lifestyle</div>
+        <div class="ig-pillar-desc p3-text">Candles, flowers, coffee, home interiors. Aspirational &amp; attainable.</div>
+      </div>
+      <div class="ig-pillar">
+        <div class="ig-icon p4-text">▸</div>
+        <div class="ig-pillar-name p4-text" style="font-family:&#39;Cormorant Garamond&#39;,serif;">Service in Action</div>
+        <div class="ig-pillar-desc p4-text">Reel-style content. Technician arriving, setting up, the process.</div>
+      </div>
+    </div>
+
+    <div class="ig-rules">
+      <div class="ig-rule">
+        <div class="ig-rule-title">Colour Consistency</div>
+        <div class="ig-rule-text">Warm tones only. No cool-filtered images. The grid should read as warm ivory, nude, and gold at a glance.</div>
+      </div>
+      <div class="ig-rule">
+        <div class="ig-rule-title">Caption Style</div>
+        <div class="ig-rule-text">Short. One powerful line, then space. Use fragments. End with a soft CTA. "Link in bio to book."</div>
+      </div>
+      <div class="ig-rule">
+        <div class="ig-rule-title">Never Post</div>
+        <div class="ig-rule-text">Cluttered graphics, heavy text overlays, memes, sales-heavy language, or anything that doesn't belong in a luxury interior.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 TAGLINES -->
+  <div class="section">
+    <span class="section-label">09 — Messaging</span>
+    <h2 class="section-title">Tagline Options</h2>
+    <p class="section-body">Three directions — each expressing a different facet of the brand. Choose one as the lead tagline; the others can inform campaign copy.</p>
+
+    <div class="taglines">
+      <div class="tagline-card">
+        <div class="tagline-num">01</div>
+        <div class="tagline-text">"The luxury nail experience, at your door."</div>
+        <div class="tagline-type">Primary<br>Direct</div>
+      </div>
+      <div class="tagline-card">
+        <div class="tagline-num light">02</div>
+        <div class="tagline-text light">"Relax. Refresh. Perfected."</div>
+        <div class="tagline-type">Emotional<br>Aspirational</div>
+      </div>
+      <div class="tagline-card">
+        <div class="tagline-num">03</div>
+        <div class="tagline-text">"Your home. Your nails. Your moment."</div>
+        <div class="tagline-type">Personal<br>Empowering</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 HOMEPAGE HERO -->
+  <div class="section" style="border-bottom:none;">
+    <span class="section-label">10 — Hero Copy</span>
+    <h2 class="section-title">Sample Homepage Hero</h2>
+    <p class="section-body">The hero sets the tone for everything. Below is the recommended live layout — minimal, confident, and immediately clear about the value proposition.</p>
+
+    <div class="hero-preview">
+      <div class="hero-eyebrow">London's Mobile Nail Atelier</div>
+      <div class="hero-headline">
+        Luxury nail care,<br>brought to your home.
+      </div>
+      <div class="hero-sub">
+        Professional treatments for women across Chelsea, Kensington, Notting Hill, Fulham &amp; Shoreditch. Book in under two minutes.
+      </div>
+      <div class="hero-cta">Book Your Appointment</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="brand-footer">
+  <div class="brand-footer-name">PediPro</div>
+  <div class="brand-footer-note">Brand Guidelines · London, UK · 2025</div>
+</div>
+
+
+
+</body></html>

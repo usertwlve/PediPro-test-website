@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PediPro — London's Mobile Nail Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── BRAND TOKENS ── */
+    :root {
+      --nude:   #C9A98A;
+      --taupe:  #E8DDD4;
+      --gold:   #B89A6A;
+      --ivory:  #F7F3EF;
+      --linen:  #EDE5DC;
+      --bark:   #7A6152;
+      --ink:    #2C2319;
+      --white:  #FDFAF7;
+
+      /* Layout */
+      --container: 1200px;
+      --px: 24px;
+      --py-section: 100px;
+      --radius-card: 16px;
+      --radius-btn:  9999px;
+      --shadow-card: 0 2px 20px rgba(44,35,25,0.08);
+      --shadow-card-hover: 0 8px 40px rgba(44,35,25,0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--px);
+    }
+
+    /* ── EYEBROW / LABELS ── */
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(32px, 4vw, 48px);
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--bark);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header .section-subtitle {
+      margin: 16px auto 0;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius-btn);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: var(--nude);
+      color: var(--ink);
+      border-color: var(--nude);
+    }
+    .btn-gold:hover { background: var(--gold); border-color: var(--gold); }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(253,250,247,0.5);
+    }
+    .btn-outline-light:hover { border-color: var(--white); background: rgba(253,250,247,0.1); }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(44,35,25,0.3);
+    }
+    .btn-outline-dark:hover { border-color: var(--ink); }
+    .btn-ink {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+    .btn-ink:hover { background: var(--bark); border-color: var(--bark); }
+    .btn-sm { padding: 10px 24px; font-size: 10px; }
+    .btn-lg { padding: 16px 44px; font-size: 12px; }
+
+    /* ── NAVIGATION ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253,250,247,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122,97,82,0.1);
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo span {
+      font-size: 9px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--ink);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(100deg,
+        rgba(44,35,25,0.92) 0%,
+        rgba(44,35,25,0.80) 40%,
+        rgba(44,35,25,0.45) 65%,
+        rgba(44,35,25,0.15) 100%);
+    }
+    /* Hero image arch */
+    .hero-image {
+      position: absolute;
+      right: 7%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px;
+      height: 460px;
+      border-radius: 170px 170px 0 0;
+      overflow: hidden;
+      z-index: 1;
+      box-shadow: 0 32px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,169,138,0.18);
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      opacity: 0.88;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+    }
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--nude);
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(253,250,247,0.7);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--nude);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(253,250,247,0.4);
+    }
+
+    /* ── SERVICES SECTION ── */
+    .services-section {
+      padding: var(--py-section) 0;
+      background: var(--ivory);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-4px);
+    }
+    .service-card-image {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card-image .img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .service-card-image .img-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(253,250,247,0.6);
+    }
+    .sc-img-3 { background: linear-gradient(135deg, #B89A6A 0%, #7A6152 100%); }
+    .sc-img-4 { background: linear-gradient(135deg, #7A6152 0%, #2C2319 100%); }
+    .service-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover .service-card-image img { transform: scale(1.04); }
+    .service-card-body {
+      padding: 28px 28px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .service-card-desc {
+      font-size: 13px;
+      color: var(--bark);
+      line-height: 1.8;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+    .service-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(122,97,82,0.1);
+      padding-top: 16px;
+    }
+    .service-card-price {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .service-card-link {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--bark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .service-card-link:hover { color: var(--gold); }
+
+    /* ── WHY SECTION ── */
+    .why-section {
+      padding: var(--py-section) 0;
+      background: var(--white);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .why-card {
+      padding: 40px 32px;
+      background: var(--linen);
+      border-radius: var(--radius-card);
+      transition: box-shadow 0.3s;
+    }
+    .why-card:hover { box-shadow: var(--shadow-card-hover); }
+    .why-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--nude);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .why-icon svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .why-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .why-desc {
+      font-size: 13px;
+      color: var(--bark);
+      line-height: 1.85;
+    }
+
+    /* ── PROCESS SECTION ── */
+    .process-section {
+      padding: var(--py-section) 0;
+      background: var(--linen);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc(12.5% + 8px);
+      right: calc(12.5% + 8px);
+      height: 1px;
+      background: linear-gradient(to right, rgba(184,154,106,0.4), rgba(201,169,138,0.6), rgba(184,154,106,0.4));
+    }
+    .process-step {
+      text-align: center;
+    }
+    .step-num-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(184,154,106,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      background: var(--linen);
+    }
+    .step-num-circle span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 12px;
+      color: var(--bark);
+      line-height: 1.85;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      padding: var(--py-section) 0;
+      background: var(--ivory);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-card);
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .testi-card:hover { border-bottom-color: var(--gold); box-shadow: var(--shadow-card-hover); }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+    .testi-divider {
+      height: 1px;
+      background: rgba(122,97,82,0.12);
+      margin-bottom: 20px;
+    }
+    .testi-name {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--bark);
+    }
+    .testi-location {
+      font-size: 11px;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    /* ── GALLERY SECTION ── */
+    .gallery-section {
+      padding: var(--py-section) 0;
+      background: var(--white);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 12px;
+    }
+    .gallery-cell {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-cell:first-child {
+      grid-row: span 2;
+    }
+    .gallery-fill {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+    .gallery-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,35,25,0.55) 0%, transparent 50%);
+    }
+    .gf-label {
+      position: relative;
+      z-index: 1;
+    }
+    .gf-label span {
+      display: block;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(253,250,247,0.65);
+      margin-bottom: 3px;
+    }
+    .gf-label em {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--white);
+    }
+    .gallery-cell img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .gallery-cell:hover img { transform: scale(1.04); }
+    .gallery-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: rgba(122,97,82,0.55);
+      letter-spacing: 0.5px;
+    }
+    .gallery-note a { color: var(--gold); text-decoration: none; }
+    .gallery-note a:hover { text-decoration: underline; }
+
+    /* ── LOCATIONS SECTION ── */
+    .locations-section {
+      padding: var(--py-section) 0;
+      background: var(--ink);
+    }
+    .locations-section .section-title { color: var(--white); }
+    .locations-section .section-subtitle { color: rgba(247,243,239,0.5); }
+    .locations-section .eyebrow { color: var(--gold); }
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .location-card {
+      background: rgba(247,243,239,0.04);
+      border: 1px solid rgba(184,154,106,0.18);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .location-card:hover {
+      background: rgba(201,169,138,0.08);
+      border-color: rgba(184,154,106,0.38);
+    }
+    .location-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .location-postcode {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .location-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .location-detail svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: 3px;
+    }
+    .location-detail span {
+      font-size: 12px;
+      color: rgba(247,243,239,0.5);
+      line-height: 1.6;
+    }
+    .location-divider {
+      height: 1px;
+      background: rgba(184,154,106,0.15);
+      margin: 24px 0;
+    }
+
+    /* ── BOOKING CTA ── */
+    .book-section {
+      padding: var(--py-section) 0;
+      background: var(--nude);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .book-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 45% at 50% 50%, rgba(253,250,247,0.14), transparent);
+    }
+    .book-section .section-title { color: var(--ink); }
+    .book-section .section-subtitle {
+      color: rgba(44,35,25,0.55);
+      margin: 16px auto 40px;
+    }
+    .book-section .eyebrow { color: rgba(44,35,25,0.5); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 72px 0 0;
+      border-top: 1px solid rgba(184,154,106,0.12);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 60px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(247,243,239,0.07);
+    }
+    .footer-brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .footer-brand-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(184,154,106,0.5);
+      margin-bottom: 20px;
+    }
+    .footer-brand-desc {
+      font-size: 12px;
+      color: rgba(247,243,239,0.3);
+      line-height: 1.9;
+      max-width: 240px;
+    }
+    .footer-col-title {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .footer-col a {
+      font-size: 12px;
+      color: rgba(247,243,239,0.38);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--nude); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-contact-item svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-top: 3px;
+      opacity: 0.7;
+    }
+    .footer-contact-item span, .footer-contact-item a {
+      font-size: 12px;
+      color: rgba(247,243,239,0.38);
+      text-decoration: none;
+      transition: color 0.2s;
+      line-height: 1.5;
+    }
+    .footer-contact-item a:hover { color: var(--nude); }
+    .footer-bottom {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(247,243,239,0.18);
+      letter-spacing: 0.5px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,154,106,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .footer-social a:hover { border-color: var(--gold); background: rgba(184,154,106,0.1); }
+    .footer-social svg {
+      width: 14px;
+      height: 14px;
+      stroke: rgba(247,243,239,0.4);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .footer-social a:hover svg { stroke: var(--gold); }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      :root { --py-section: 72px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .locations-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .process-steps::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      :root { --py-section: 60px; --px: 20px; }
+      .hero { min-height: 80vh; }
+      .hero-image { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-cell:first-child { grid-row: span 1; }
+      .locations-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .hero-stats { gap: 24px; }
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+      .nav-cta .btn { display: none; }
+    }
+    @media (max-width: 500px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#process" onclick="closeMobile()">How It Works</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#areas" onclick="closeMobile()">Areas</a>
+  <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" onclick="closeMobile()">Book Now</a>
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      PediPro
+      <span>Mobile Nail Atelier</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#areas">Areas</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Book Now</a>
+      <button class="nav-toggle" id="navToggle" onclick="toggleMobile()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-image">
+    <img src="brand_assets/Imagery/BLACK%20NAILS%20190925%20MAIN.webp" alt="PediPro luxury nail care">
+  </div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="hero-content">
+      <span class="hero-eyebrow">London's Mobile Nail Atelier</span>
+      <h1 class="hero-title">
+        Luxury nail care,<br>
+        <em>brought to your home.</em>
+      </h1>
+      <p class="hero-sub">
+        Professional treatments delivered to your door across London and Northampton. Book your appointment in under two minutes.
+      </p>
+      <div class="hero-btns">
+        <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-gold btn-lg">Book Appointment</a>
+        <a href="#services" class="btn btn-outline-light btn-lg">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-label">London Areas</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5★</div>
+          <div class="hero-stat-label">Rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">02 — Services</span>
+      <h2 class="section-title">Our treatments</h2>
+      <p class="section-subtitle">Every service is performed in your own home using premium products and professional-grade tools. Unhurried. Meticulous. Yours.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-card-image">
+          <img src="brand_assets/Imagery/23+Natural+Nail+Ideas+and+Elegant+Nail+Colors+for+a+Classic+Aesthetic.webp" alt="Classic Manicure">
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-name">Classic Manicure</div>
+          <p class="service-card-desc">Shape, buff, cuticle care and your choice of polish from our curated collection of luxury shades.</p>
+          <div class="service-card-footer">
+            <span class="service-card-price">From £45 · 60 min</span>
+            <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-card-image">
+          <img src="brand_assets/Imagery/Blackened%2520red.webp" alt="Gel Overlay" style="object-position: center 35%;">
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-name">Gel Overlay</div>
+          <p class="service-card-desc">Long-lasting gel finish with up to three weeks of chip-free wear. Applied with meticulous precision.</p>
+          <div class="service-card-footer">
+            <span class="service-card-price">From £60 · 75 min</span>
+            <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-card-image">
+          <img src="brand_assets/Imagery/pedicure.jpg" alt="Luxury Pedicure" style="object-position: center 30%;">
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-name">Luxury Pedicure</div>
+          <p class="service-card-desc">Full foot treatment with exfoliation, scrub, massage and polish — all in the comfort of your own space.</p>
+          <div class="service-card-footer">
+            <span class="service-card-price">From £65 · 90 min</span>
+            <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-card-image">
+          <img src="brand_assets/Imagery/pedicure%20brown:red.jpg" alt="Gel Pedicure" style="object-position: center 40%;">
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-name">Gel Pedicure</div>
+          <p class="service-card-desc">Everything in our luxury pedicure, finished with a long-lasting gel polish for results that truly endure.</p>
+          <div class="service-card-footer">
+            <span class="service-card-price">From £75 · 90 min</span>
+            <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal d1">
+        <div class="service-card-image">
+          <img src="brand_assets/Imagery/Dark-Wine-Red-Winter-Nails.webp" alt="Mani and Pedi" style="object-position: center 25%;">
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-name">Mani &amp; Pedi</div>
+          <p class="service-card-desc">The full ritual. Hands and feet treated in one visit — the most complete way to feel entirely polished.</p>
+          <div class="service-card-footer">
+            <span class="service-card-price">From £110 · 150 min</span>
+            <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal d2">
+        <div class="service-card-image">
+          <img src="brand_assets/Imagery/image.jpg" alt="Nail Art" style="object-position: center 38%;">
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-name">Nail Art Add-on</div>
+          <p class="service-card-desc">Delicate florals, geometric accents, minimalist lines. Chosen in advance or on the day from our signature collection.</p>
+          <div class="service-card-footer">
+            <span class="service-card-price">From £15 add-on</span>
+            <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY PEDIPRO ── -->
+<section id="about" class="why-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">03 — Why Choose Us</span>
+      <h2 class="section-title">The PediPro difference</h2>
+      <p class="section-subtitle">Every detail has been considered — from the products we use to the way we leave your home exactly as we found it.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div class="why-title">Premium Products Only</div>
+        <p class="why-desc">We use only curated, long-lasting polishes and professional-grade treatments — the same quality found in London's finest salons, brought to your door.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="why-title">We Respect Your Time</div>
+        <p class="why-desc">We arrive exactly when we say we will. Your appointment starts on time, runs to schedule, and finishes without a rush. Always.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="why-title">Fully Insured &amp; Certified</div>
+        <p class="why-desc">Every visit is fully covered by professional insurance. You're in the hands of a certified technician with years of salon experience.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="why-title">Your Home, Undisturbed</div>
+        <p class="why-desc">We bring everything needed and leave without a trace — no mess, no fumes, no disruption. Your home is treated with the same care as your nails.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="why-title">Truly Personalised</div>
+        <p class="why-desc">This is a one-to-one service, not a conveyor belt. Every appointment is yours alone — unhurried, attentive, and tailored to exactly what you want.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="why-title">Five-Star Rated</div>
+        <p class="why-desc">Trusted by hundreds of women across London. Our reviews speak for themselves — consistently five stars for quality, punctuality and experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process" class="process-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">04 — How It Works</span>
+      <h2 class="section-title">From first tap to final coat</h2>
+      <p class="section-subtitle">Booking is effortless. Arriving is prompt. The result is everything you hoped for.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num-circle"><span>1</span></div>
+        <div class="step-title">Choose your treatment</div>
+        <p class="step-desc">Browse the menu and select the service — or combination — that suits your mood and schedule.</p>
+      </div>
+      <div class="process-step reveal d1">
+        <div class="step-num-circle"><span>2</span></div>
+        <div class="step-title">Select your time</div>
+        <p class="step-desc">Morning, afternoon, or evening. Including weekends. We work around you, not the other way around.</p>
+      </div>
+      <div class="process-step reveal d2">
+        <div class="step-num-circle"><span>3</span></div>
+        <div class="step-title">We arrive at your door</div>
+        <p class="step-desc">Your technician arrives on time with everything needed. You simply find a comfortable chair and relax.</p>
+      </div>
+      <div class="process-step reveal d3">
+        <div class="step-num-circle"><span>4</span></div>
+        <div class="step-title">Enjoy the result</div>
+        <p class="step-desc">A flawless finish with no commute and no waiting room. Just beautifully done nails, at home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;text-align:left;margin-bottom:48px;">
+      <div class="reveal">
+        <span class="eyebrow">05 — Reviews</span>
+        <h2 class="section-title">What our clients say</h2>
+      </div>
+      <div class="reveal d1" style="text-align:right;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(184,154,106,0.6);">Five-star rated · London</span>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I had no idea a mobile appointment could feel this luxurious. Incredibly calm, impeccably professional."</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">S. Whitmore</div>
+        <div class="testi-location">Chelsea, London</div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"My gel lasted almost four weeks without a chip. The attention to detail is genuinely impressive."</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">A. Bancroft</div>
+        <div class="testi-location">Notting Hill, London</div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Arrived exactly on time, nails looked salon-perfect. I won't be going back to a regular salon."</p>
+        <div class="testi-divider"></div>
+        <div class="testi-name">C. Reid</div>
+        <div class="testi-location">Kensington, London</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">06 — Gallery</span>
+      <h2 class="section-title">Our work</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-cell">
+        <img src="brand_assets/Imagery/BLACK%20NAILS%20190925%20MAIN.webp" alt="Editorial black nails">
+        <div class="gallery-fill">
+          <div class="gf-label">
+            <span>Featured</span>
+            <em>Polished in obsidian</em>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-cell">
+        <img src="brand_assets/Imagery/23+Natural+Nail+Ideas+and+Elegant+Nail+Colors+for+a+Classic+Aesthetic.webp" alt="Natural nude nails">
+        <div class="gallery-fill">
+          <div class="gf-label">
+            <span>Detail</span>
+            <em>Soft nude finish</em>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-cell">
+        <img src="brand_assets/Imagery/Dark-Wine-Red-Winter-Nails.webp" alt="Dark wine red nails">
+        <div class="gallery-fill">
+          <div class="gf-label">
+            <span>Gel</span>
+            <em>Deep wine, winter ready</em>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-cell">
+        <img src="brand_assets/Imagery/ec2f9cb1c099c7756a7983f84c5c77d8.png" alt="Black nails close up">
+        <div class="gallery-fill">
+          <div class="gf-label">
+            <span>Classic</span>
+            <em>Midnight gloss</em>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-cell">
+        <img src="brand_assets/Imagery/image.jpg" alt="Luxury nail art">
+        <div class="gallery-fill">
+          <div class="gf-label">
+            <span>Nail Art</span>
+            <em>Bespoke bridal detail</em>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-note">Follow <a href="#">@pedipro.london</a> for the latest work.</p>
+  </div>
+</section>
+
+<!-- ── LOCATIONS / AREAS ── -->
+<section id="areas" class="locations-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;">
+      <span class="eyebrow">07 — Areas We Serve</span>
+      <h2 class="section-title">Where we travel</h2>
+      <p class="section-subtitle" style="color:rgba(247,243,239,0.45);">Currently serving clients across London and Northampton. Not on the list? Reach out — we may be able to accommodate.</p>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card reveal">
+        <div class="location-card-name">Chelsea</div>
+        <div class="location-postcode">SW3 · SW10</div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Chelsea, South West London</span>
+        </div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="location-divider"></div>
+        <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Chelsea</a>
+      </div>
+      <div class="location-card reveal d1">
+        <div class="location-card-name">Kensington</div>
+        <div class="location-postcode">W8 · W14</div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Kensington, West London</span>
+        </div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="location-divider"></div>
+        <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Kensington</a>
+      </div>
+      <div class="location-card reveal d2">
+        <div class="location-card-name">Notting Hill</div>
+        <div class="location-postcode">W11 · W2</div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Notting Hill, West London</span>
+        </div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="location-divider"></div>
+        <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Notting Hill</a>
+      </div>
+      <div class="location-card reveal">
+        <div class="location-card-name">Fulham</div>
+        <div class="location-postcode">SW6</div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Fulham, South West London</span>
+        </div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="location-divider"></div>
+        <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Fulham</a>
+      </div>
+      <div class="location-card reveal d1">
+        <div class="location-card-name">Shoreditch</div>
+        <div class="location-postcode">E1 · EC2</div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Shoreditch, East London</span>
+        </div>
+        <div class="location-detail">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="location-divider"></div>
+        <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Shoreditch</a>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <span class="eyebrow" style="display:block;margin-bottom:28px;">Northampton</span>
+      <div class="locations-grid">
+        <div class="location-card reveal">
+          <div class="location-card-name">Town Centre</div>
+          <div class="location-postcode">NN1</div>
+          <div class="location-detail">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Northampton Town Centre</span>
+          </div>
+          <div class="location-detail">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+          </div>
+          <div class="location-divider"></div>
+          <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Town Centre</a>
+        </div>
+        <div class="location-card reveal d1">
+          <div class="location-card-name">Abington</div>
+          <div class="location-postcode">NN3</div>
+          <div class="location-detail">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Abington, Northampton</span>
+          </div>
+          <div class="location-detail">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+          </div>
+          <div class="location-divider"></div>
+          <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Abington</a>
+        </div>
+        <div class="location-card reveal d2">
+          <div class="location-card-name">Weston Favell</div>
+          <div class="location-postcode">NN3</div>
+          <div class="location-detail">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Weston Favell, Northampton</span>
+          </div>
+          <div class="location-detail">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+          </div>
+          <div class="location-divider"></div>
+          <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Book in Weston Favell</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING CTA ── -->
+<section id="book" class="book-section">
+  <div class="container" style="position:relative;z-index:1;">
+    <span class="eyebrow reveal">Ready when you are</span>
+    <h2 class="section-title reveal" style="font-size:clamp(36px,5vw,60px);margin:0 auto 16px;">Your next appointment<br>is one tap away.</h2>
+    <p class="section-subtitle reveal" style="margin:0 auto 40px;color:rgba(44,35,25,0.55);">Choose your service, select a time, and we'll be there. No salon. No waiting room. No compromise.</p>
+    <div class="reveal" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="btn btn-ink btn-lg">Book Your Appointment</a>
+      <a href="#services" class="btn btn-outline-dark btn-lg">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">PediPro</div>
+        <div class="footer-brand-tag">London · Mobile Nail Atelier</div>
+        <p class="footer-brand-desc">The luxury nail experience, delivered to your door across central and west London.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul>
+          <li><a href="#services">Classic Manicure</a></li>
+          <li><a href="#services">Gel Overlay</a></li>
+          <li><a href="#services">Luxury Pedicure</a></li>
+          <li><a href="#services">Gel Pedicure</a></li>
+          <li><a href="#services">Mani &amp; Pedi</a></li>
+          <li><a href="#services">Nail Art Add-on</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Areas</div>
+        <ul>
+          <li><a href="#areas">Chelsea</a></li>
+          <li><a href="#areas">Kensington</a></li>
+          <li><a href="#areas">Notting Hill</a></li>
+          <li><a href="#areas">Fulham</a></li>
+          <li><a href="#areas">Shoreditch</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:hello@pedipro.co.uk">hello@pedipro.co.uk</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon – Sun, 9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Mobile — London, UK</span>
+        </div>
+        <div style="margin-top:8px;">
+          <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" style="font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(184,154,106,0.7);text-decoration:none;">Book Now →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 PediPro. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
