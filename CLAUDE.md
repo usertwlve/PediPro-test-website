@@ -79,6 +79,10 @@ Use this whenever you need to visually review or compare the current state of th
 - When comparing, be specific: "heading is 32px but reference shows ~24px", "card gap is 16px but should be 24px"
 - Check: spacing/padding, font size/weight/line-height, colors (exact hex), alignment, border-radius, shadows, image sizing
 
+## Updated Changes.
+
+Ultimately what is going to happen is, we are syncing all the changes to GitHub. GitHub is automatically going to push that through to Vercel and we will be good to go. But when I am making changes with you here, also test on the localhost until I tell you explicitly to push that to GitHub or commit those changes to GitHub.
+
 ## Bottom Line
 
 You sit between what I want (workflows) and what actually gets done (tools). Your job is to read instructions, make smart decisions, call the right tools, recover from errors, and keep improving the system as you go.
