@@ -6,7 +6,7 @@
   <title>PediPro — London's Mobile Nail Atelier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
   <style>
     /* ── BRAND TOKENS ── */
     :root {
@@ -24,7 +24,7 @@
       --px: 24px;
       --py-section: 100px;
       --radius-card: 16px;
-      --radius-btn:  9999px;
+      --radius-btn:  8px;
       --shadow-card: 0 2px 20px rgba(44,35,25,0.08);
       --shadow-card-hover: 0 8px 40px rgba(44,35,25,0.14);
     }
@@ -32,7 +32,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Jost', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 300;
       color: var(--ink);
       background: var(--white);
@@ -60,11 +60,12 @@
 
     /* ── SECTION TITLES ── */
     .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: clamp(32px, 4vw, 48px);
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 52px);
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
     }
     .section-subtitle {
       font-size: 15px;
@@ -86,7 +87,7 @@
       align-items: center;
       gap: 8px;
       padding: 14px 32px;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 2px;
@@ -145,7 +146,7 @@
       width: 100%;
     }
     .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 22px;
       font-weight: 300;
       letter-spacing: 8px;
@@ -156,7 +157,7 @@
     }
     .nav-logo span {
       font-size: 9px;
-      font-family: 'Jost', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 500;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -253,7 +254,7 @@
       display: block;
     }
     .hero-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: clamp(48px, 6vw, 80px);
       font-weight: 300;
       color: var(--white);
@@ -282,7 +283,7 @@
       gap: 40px;
     }
     .hero-stat-num {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 32px;
       font-weight: 300;
       color: var(--nude);
@@ -357,7 +358,7 @@
       flex-direction: column;
     }
     .service-card-name {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 22px;
       font-weight: 300;
       color: var(--ink);
@@ -424,7 +425,7 @@
     }
     .why-icon svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .why-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 22px;
       font-weight: 300;
       color: var(--ink);
@@ -471,13 +472,13 @@
       background: var(--linen);
     }
     .step-num-circle span {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 22px;
       font-weight: 300;
       color: var(--gold);
     }
     .step-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 19px;
       font-weight: 300;
       color: var(--ink);
@@ -515,7 +516,7 @@
       margin-bottom: 20px;
     }
     .testi-quote {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 19px;
       font-weight: 300;
@@ -588,7 +589,7 @@
       margin-bottom: 3px;
     }
     .gf-label em {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 15px;
       color: var(--white);
@@ -639,7 +640,7 @@
       border-color: rgba(184,154,106,0.38);
     }
     .location-card-name {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 26px;
       font-weight: 300;
       color: var(--white);
@@ -716,7 +717,7 @@
       border-bottom: 1px solid rgba(247,243,239,0.07);
     }
     .footer-brand-logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 28px;
       font-weight: 300;
       letter-spacing: 10px;
@@ -837,7 +838,7 @@
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 28px;
       font-weight: 300;
       letter-spacing: 3px;
@@ -954,8 +955,8 @@
           <div class="hero-stat-label">Happy Clients</div>
         </div>
         <div>
-          <div class="hero-stat-num">5</div>
-          <div class="hero-stat-label">London Areas</div>
+          <div class="hero-stat-num">At-Home</div>
+          <div class="hero-stat-label">Experience</div>
         </div>
         <div>
           <div class="hero-stat-num">5★</div>
@@ -1003,11 +1004,11 @@
       </div>
       <div class="service-card reveal d2">
         <div class="service-card-image">
-          <img src="brand_assets/Imagery/pedicure.jpg" alt="Luxury Pedicure" style="object-position: center 30%;">
+          <img src="brand_assets/Imagery/pedicure.jpg" alt="Foot Health" style="object-position: center 30%;">
         </div>
         <div class="service-card-body">
-          <div class="service-card-name">Luxury Pedicure</div>
-          <p class="service-card-desc">Full foot treatment with exfoliation, scrub, massage and polish — all in the comfort of your own space.</p>
+          <div class="service-card-name">Foot Health</div>
+          <p class="service-card-desc">Full foot treatment with exfoliation, scrub, massage and polish — including our signature MediPedi for a clinical-grade finish, all in the comfort of your own space.</p>
           <div class="service-card-footer">
             <span class="service-card-price">From £65 · 90 min</span>
             <a href="https://www.fresha.com/a/pedipro-northampton-northampton-road-izltcuks?preview=9377ada7-daed-41d2-9df1-2d8fe362bfc7&pId=2813190&_gl=1*w4k33*_gcl_au*NjI1MzU5MTQ4LjE3NzI4MjI4MzEuMTAxOTA0NDcyOC4xNzcyODIyOTU3LjE3NzI4MjI5OTE.*_ga*MTA3MTEzMDI1NC4xNzcyODIyODMx*_ga_SMQNG7NE8C*czE3NzI4MjI4MzEkbzEkZzEkdDE3NzI4MjQ1MzYkajQyJGwwJGgw" target="_blank" rel="noopener" class="service-card-link">Book →</a>
@@ -1399,7 +1400,7 @@
         <ul>
           <li><a href="#services">Classic Manicure</a></li>
           <li><a href="#services">Gel Overlay</a></li>
-          <li><a href="#services">Luxury Pedicure</a></li>
+          <li><a href="#services">Foot Health</a></li>
           <li><a href="#services">Gel Pedicure</a></li>
           <li><a href="#services">Mani &amp; Pedi</a></li>
           <li><a href="#services">Luxury Nails</a></li>
